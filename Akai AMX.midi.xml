@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset mixxxVersion="2.5.0" schemaVersion="1">
+  <info>
+    <name>Akai AMX</name>
+    <author>JM Jacinto</author>
+    <description>Mapping for the Akai Professional AMX: 2 decks, mixer with touch EQ kills and filter loop rolls, every control as printed on the controller. Contains work from the earlier AMX mappings of the Mixxx forum.</description>
+    <forums>https://mixxx.discourse.group/t/akai-amx-mapping-thread/15378</forums>
+    <manual>akai_amx</manual>
+  </info>
+  <settings>
+    <option
+        variable="endOfTrackAlert"
+        type="boolean"
+        default="true"
+        label="Deck LEDs blink at the end of the track">
+      <description>
+        The LOAD, SYNC, CUE and PLAY LEDs of the deck blink together when the track is about to end. The warning time is set in Preferences > Waveforms (End of track warning).
+      </description>
+    </option>
+    <option
+        variable="crossfaderCurveKnob"
+        type="boolean"
+        default="true"
+        label="XFADE CURVE knob sets the crossfader curve">
+      <description>
+        The XFADE CURVE knob sets the crossfader curve of Mixxx, from smooth (left) to sharp cut (right), in place of the crossfader curve slider of Preferences > Mixer.
+      </description>
+    </option>
+    <option variable="previewStart" type="enum" label="Preview start when touching BROWSE">
+      <value label="Start of the track">0</value>
+      <value label="1/4 of the track">0.25</value>
+      <value label="1/3 of the track" default="true">0.33</value>
+      <value label="Middle of the track">0.5</value>
+      <description>
+        With TOUCH on, a short touch on BROWSE starts the preview of the selected track in the preview deck (headphones only) from this position; another short touch stops it.
+      </description>
+    </option>
+  </settings>
+  <controller id="AkaiAMX">
+    <scriptfiles>
+      <file functionprefix="" filename="midi-components-0.0.js"/>
+      <file functionprefix="AkaiAMX" filename="Akai-AMX-scripts.js"/>
+    </scriptfiles>
+    <controls>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onShift</key>
+        <description>SHIFT</description>
+        <status>0x90</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onShift</key>
+        <description>SHIFT</description>
+        <status>0x80</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onPanel</key>
+        <description>PANEL: effects, samplers, microphones, none (SHIFT: maximize library)</description>
+        <status>0x90</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onSearch</key>
+        <description>SEARCH: held, BROWSE moves through the track or nudges (SHIFT + short press: DVS, vinyl control on/off)</description>
+        <status>0x90</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onSearch</key>
+        <description>SEARCH: held, BROWSE moves through the track or nudges (SHIFT + short press: DVS, vinyl control on/off)</description>
+        <status>0x80</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onLoad</key>
+        <description>LOAD: load the selected track (SHIFT: instant doubles)</description>
+        <status>0x90</status>
+        <midino>0x04</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onLoad</key>
+        <description>LOAD: load the selected track (SHIFT: instant doubles)</description>
+        <status>0x80</status>
+        <midino>0x04</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onSync</key>
+        <description>SYNC: tap = beat sync, hold = sync lock (SHIFT: SYNC OFF)</description>
+        <status>0x90</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onSync</key>
+        <description>SYNC: tap = beat sync, hold = sync lock (SHIFT: SYNC OFF)</description>
+        <status>0x80</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onCue</key>
+        <description>CUE (SHIFT: back to the start)</description>
+        <status>0x90</status>
+        <midino>0x08</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onCue</key>
+        <description>CUE (SHIFT: back to the start)</description>
+        <status>0x80</status>
+        <midino>0x08</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onPlay</key>
+        <description>PLAY / PAUSE (SHIFT: STTR, stutter)</description>
+        <status>0x90</status>
+        <midino>0x0A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onPlay</key>
+        <description>PLAY / PAUSE (SHIFT: STTR, stutter)</description>
+        <status>0x80</status>
+        <midino>0x0A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onPfl</key>
+        <description>PFL (state kept by the controller)</description>
+        <status>0x90</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onPfl</key>
+        <description>PFL (state kept by the controller)</description>
+        <status>0x80</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>TREBLE touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x11</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>TREBLE touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x11</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>MID touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x13</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>MID touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x13</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>BASS touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>BASS touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onFilterTouch</key>
+        <description>FILTER touched (TOUCH on): loop roll, shorter away from the centre</description>
+        <status>0x90</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onFilterTouch</key>
+        <description>FILTER touched (TOUCH on): loop roll, shorter away from the centre</description>
+        <status>0x80</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onSearch</key>
+        <description>SEARCH: held, BROWSE moves through the track or nudges (SHIFT + short press: DVS, vinyl control on/off)</description>
+        <status>0x90</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onSearch</key>
+        <description>SEARCH: held, BROWSE moves through the track or nudges (SHIFT + short press: DVS, vinyl control on/off)</description>
+        <status>0x80</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onLoad</key>
+        <description>LOAD: load the selected track (SHIFT: instant doubles)</description>
+        <status>0x90</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onLoad</key>
+        <description>LOAD: load the selected track (SHIFT: instant doubles)</description>
+        <status>0x80</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onSync</key>
+        <description>SYNC: tap = beat sync, hold = sync lock (SHIFT: SYNC OFF)</description>
+        <status>0x90</status>
+        <midino>0x07</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onSync</key>
+        <description>SYNC: tap = beat sync, hold = sync lock (SHIFT: SYNC OFF)</description>
+        <status>0x80</status>
+        <midino>0x07</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onCue</key>
+        <description>CUE (SHIFT: back to the start)</description>
+        <status>0x90</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onCue</key>
+        <description>CUE (SHIFT: back to the start)</description>
+        <status>0x80</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onPlay</key>
+        <description>PLAY / PAUSE (SHIFT: STTR, stutter)</description>
+        <status>0x90</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onPlay</key>
+        <description>PLAY / PAUSE (SHIFT: STTR, stutter)</description>
+        <status>0x80</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onPfl</key>
+        <description>PFL (state kept by the controller)</description>
+        <status>0x90</status>
+        <midino>0x0D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onPfl</key>
+        <description>PFL (state kept by the controller)</description>
+        <status>0x80</status>
+        <midino>0x0D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>TREBLE touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x12</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>TREBLE touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x12</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>MID touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>MID touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>BASS touched (TOUCH on): kill</description>
+        <status>0x90</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onEqTouch</key>
+        <description>BASS touched (TOUCH on): kill</description>
+        <status>0x80</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onFilterTouch</key>
+        <description>FILTER touched (TOUCH on): loop roll, shorter away from the centre</description>
+        <status>0x90</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onFilterTouch</key>
+        <description>FILTER touched (TOUCH on): loop roll, shorter away from the centre</description>
+        <status>0x80</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>AkaiAMX.onBrowseTouch</key>
+        <description>BROWSE touched (TOUCH on): short touch = start / stop the preview; touch and turn = move through the preview</description>
+        <status>0x90</status>
+        <midino>0x0E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>AkaiAMX.onBrowseTouch</key>
+        <description>BROWSE touched (TOUCH on): short touch = start / stop the preview; touch and turn = move through the preview</description>
+        <status>0x80</status>
+        <midino>0x0E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>AkaiAMX.onBrowsePress</key>
+        <description>BROWSE push: next library pane (SHIFT: open the item)</description>
+        <status>0x90</status>
+        <midino>0x1A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onVolumeMSB</key>
+        <description>line fader (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x07</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onVolumeLSB</key>
+        <description>line fader (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x27</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onBassMSB</key>
+        <description>BASS (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x08</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onBassLSB</key>
+        <description>BASS (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x28</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onMidMSB</key>
+        <description>MID (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onMidLSB</key>
+        <description>MID (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x29</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onTrebleMSB</key>
+        <description>TREBLE (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onTrebleLSB</key>
+        <description>TREBLE (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onFilterMSB</key>
+        <description>FILTER (quick effect) (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onFilterLSB</key>
+        <description>FILTER (quick effect) (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>AkaiAMX.onGain</key>
+        <description>GAIN encoder (SHIFT: PITCH)</description>
+        <status>0xB0</status>
+        <midino>0x3C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onVolumeMSB</key>
+        <description>line fader (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onVolumeLSB</key>
+        <description>line fader (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onBassMSB</key>
+        <description>BASS (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onBassLSB</key>
+        <description>BASS (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onMidMSB</key>
+        <description>MID (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onMidLSB</key>
+        <description>MID (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onTrebleMSB</key>
+        <description>TREBLE (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x0E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onTrebleLSB</key>
+        <description>TREBLE (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x2E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onFilterMSB</key>
+        <description>FILTER (quick effect) (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x10</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onFilterLSB</key>
+        <description>FILTER (quick effect) (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x30</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>AkaiAMX.onGain</key>
+        <description>GAIN encoder (SHIFT: PITCH)</description>
+        <status>0xB0</status>
+        <midino>0x3D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onCrossfaderMSB</key>
+        <description>crossfader (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onCrossfaderLSB</key>
+        <description>crossfader (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onMaster</key>
+        <description>MASTER</description>
+        <status>0xB0</status>
+        <midino>0x32</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onCueGain</key>
+        <description>CUE GAIN</description>
+        <status>0xB0</status>
+        <midino>0x33</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>AkaiAMX.onCueMix</key>
+        <description>CUE MIX</description>
+        <status>0xB0</status>
+        <midino>0x37</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Mixer Profile]</group>
+        <key>AkaiAMX.onCrossfaderCurve</key>
+        <description>XFADE CURVE</description>
+        <status>0xB0</status>
+        <midino>0x31</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Mixer Profile]</group>
+        <key>AkaiAMX.onCrossfaderReverse</key>
+        <description>XFADE REV switch</description>
+        <status>0xB0</status>
+        <midino>0x3A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>AkaiAMX.onBrowseTurn</key>
+        <description>BROWSE turn (SHIFT: by pages; with SEARCH held: move through the track)</description>
+        <status>0xB0</status>
+        <midino>0x3B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+    </controls>
+    <outputs/>
+  </controller>
+</MixxxControllerPreset>
