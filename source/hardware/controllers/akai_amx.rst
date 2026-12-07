@@ -1,3 +1,11 @@
+.. The 3 role lines below are only for the preview on GitHub, which doesn't
+   know the roles of the Mixxx manual: remove them when copying this page to
+   the Mixxx manual repository.
+
+.. role:: hwlabel(strong)
+.. role:: guilabel(emphasis)
+.. role:: menuselection(emphasis)
+
 Akai Professional AMX
 =====================
 
@@ -22,7 +30,7 @@ The audio interface and the controller are class compliant on macOS and Linux: n
 
 .. figure:: ../../_static/controllers/akai_amx.svg
    :align: center
-   :width: 100%
+   :width: 50%
    :figwidth: 100%
    :alt: Akai Professional AMX: rear, top and front panels
    :figclass: pretty-figures
